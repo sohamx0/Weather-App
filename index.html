@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App - Live Weather Updates</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="background-overlay"></div>
+    
+    <div class="container">
+        <div class="weather-app">
+            <div class="app-header">
+                <div class="logo">
+                    <i class="fas fa-cloud-sun"></i>
+                    <h1>Weather<span>Now</span></h1>
+                </div>
+                <div class="current-time" id="currentTime"></div>
+            </div>
+            
+            <div class="search-box">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" id="cityInput" placeholder="Search for a city..." />
+                <button id="searchBtn"><i class="fas fa-arrow-right"></i></button>
+            </div>
+
+            <div class="location-btn">
+                <button id="locationBtn">
+                    <i class="fas fa-location-crosshairs"></i>
+                    Use Current Location
+                </button>
+            </div>
+
+            <div id="error" class="error">
+                <i class="fas fa-exclamation-circle"></i>
+                <span id="errorMessage"></span>
+            </div>
+            
+            <div id="loading" class="loading">
+                <div class="spinner"></div>
+                <p>Fetching weather data...</p>
+            </div>
+
+            <div id="weatherData" class="weather-data">
+                <div class="main-weather">
+                    <div class="location-info">
+                        <h2 id="cityName"></h2>
+                        <p id="date"></p>
+                        <p id="localTime" class="local-time"></p>
+                    </div>
+
+                    <div class="temperature-display">
+                        <div class="temp-icon">
+                            <img id="weatherIcon" src="" alt="Weather Icon" />
+                        </div>
+                        <div class="temp-info">
+                            <h1 id="temp"></h1>
+                            <p id="description"></p>
+                            <div class="temp-range">
+                                <span><i class="fas fa-arrow-up"></i> <span id="maxTemp"></span></span>
+                                <span><i class="fas fa-arrow-down"></i> <span id="minTemp"></span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="weather-details">
+                    <h3><i class="fas fa-info-circle"></i> Weather Details</h3>
+                    <div class="details-grid">
+                        <div class="detail-card">
+                            <div class="detail-icon">
+                                <i class="fas fa-thermometer-half"></i>
+                            </div>
+                            <div class="detail-content">
+                                <p class="detail-label">Feels Like</p>
+                                <p id="feelsLike" class="detail-value"></p>
+                            </div>
+                        </div>
+
+                        <div class="detail-card">
+                            <div class="detail-icon">
+                                <i class="fas fa-droplet"></i>
+                            </div>
+                            <div class="detail-content">
+                                <p class="detail-label">Humidity</p>
+                                <p id="humidity" class="detail-value"></p>
+                            </div>
+                        </div>
+
+                        <div class="detail-card">
+                            <div class="detail-icon">
+                                <i class="fas fa-wind"></i>
+                            </div>
+                            <div class="detail-content">
+                                <p class="detail-label">Wind Speed</p>
+                                <p id="windSpeed" class="detail-value"></p>
+                            </div>
+                        </div>
+
+                        <div class="detail-card">
+                            <div class="detail-icon">
+                                <i class="fas fa-gauge-high"></i>
+                            </div>
+                            <div class="detail-content">
+                                <p class="detail-label">Pressure</p>
+                                <p id="pressure" class="detail-value"></p>
+                            </div>
+                        </div>
+
+                        <div class="detail-card">
+                            <div class="detail-icon">
+                                <i class="fas fa-eye"></i>
+                            </div>
+                            <div class="detail-content">
+                                <p class="detail-label">Visibility</p>
+                                <p id="visibility" class="detail-value"></p>
+                            </div>
+                        </div>
+
+                        <div class="detail-card">
+                            <div class="detail-icon">
+                                <i class="fas fa-cloud"></i>
+                            </div>
+                            <div class="detail-content">
+                                <p class="detail-label">Cloudiness</p>
+                                <p id="clouds" class="detail-value"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sun-times">
+                    <div class="sun-card">
+                        <div class="sun-icon sunrise">
+                            <i class="fas fa-sun"></i>
+                        </div>
+                        <div class="sun-info">
+                            <p class="sun-label">Sunrise</p>
+                            <p id="sunrise" class="sun-time"></p>
+                        </div>
+                    </div>
+                    <div class="sun-card">
+                        <div class="sun-icon sunset">
+                            <i class="fas fa-moon"></i>
+                        </div>
+                        <div class="sun-info">
+                            <p class="sun-label">Sunset</p>
+                            <p id="sunset" class="sun-time"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="additional-info">
+                    <div class="info-badge">
+                        <i class="fas fa-compass"></i>
+                        <span>Wind Direction: <strong id="windDirection"></strong></span>
+                    </div>
+                    <div class="info-badge">
+                        <i class="fas fa-water"></i>
+                        <span>Dew Point: <strong id="dewPoint"></strong></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

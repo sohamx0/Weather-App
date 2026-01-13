@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App Demo - With Sample Data</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="background-overlay"></div>
+    
+    <div class="container">
+        <div class="weather-app">
+            <div class="app-header">
+                <div class="logo">
+                    <i class="fas fa-cloud-sun"></i>
+                    <h1>Weather<span>Now</span></h1>
+                </div>
+                <div class="current-time" id="currentTime"></div>
+            </div>
+            
+            <div class="search-box">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" id="cityInput" placeholder="Search for a city..." />
+                <button id="searchBtn"><i class="fas fa-arrow-right"></i></button>
+            </div>
+
+            <div class="location-btn">
+                <button id="locationBtn">
+                    <i class="fas fa-location-crosshairs"></i>
+                    Use Current Location
+                </button>
+            </div>
+
+            <div id="error" class="error">
+                <i class="fas fa-exclamation-circle"></i>
+                <span id="errorMessage"></span>
+            </div>
+            
+            <div id="loading" class="loading">
+                <div class="spinner"></div>
+                <p>Fetching weather data...</p>
+            </div>
+
+            <div id="weatherData" class="weather-data show">
+                <div class="main-weather">
+                    <div class="location-info">
+                        <h2 id="cityName">London, GB</h2>
+                        <p id="date">Monday, January 13, 2026</p>
+                        <p id="localTime" class="local-time">Local Time: 10:30 AM</p>
+                    </div>
+
+                    <div class="temperature-display">
+                        <div class="temp-icon">
+                            <img id="weatherIcon" src="https://openweathermap.org/img/wn/02d@4x.png" alt="Weather Icon" />
+                        </div>
+                        <div class="temp-info">
+                            <h1 id="temp">15°C</h1>
+                            <p id="description">Few clouds</p>
+                            <div class="temp-range">
+                                <span><i class="fas fa-arrow-up"></i> <span id="maxTemp">18°C</span></span>
+                                <span><i class="fas fa-arrow-down"></i> <span id="minTemp">12°C</span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="weather-details">
+                    <h3><i class="fas fa-info-circle"></i> Weather Details</h3>
+                    <div class="details-grid">
+                        <div class="detail-card">
+                            <div class="detail-icon">
+                                <i class="fas fa-thermometer-half"></i>
+                            </div>
+                            <div class="detail-content">
+                                <p class="detail-label">Feels Like</p>
+                                <p id="feelsLike" class="detail-value">13°C</p>
+                            </div>
+                        </div>
+
+                        <div class="detail-card">
+                            <div class="detail-icon">
+                                <i class="fas fa-droplet"></i>
+                            </div>
+                            <div class="detail-content">
+                                <p class="detail-label">Humidity</p>
+                                <p id="humidity" class="detail-value">72%</p>
+                            </div>
+                        </div>
+
+                        <div class="detail-card">
+                            <div class="detail-icon">
+                                <i class="fas fa-wind"></i>
+                            </div>
+                            <div class="detail-content">
+                                <p class="detail-label">Wind Speed</p>
+                                <p id="windSpeed" class="detail-value">4.5 m/s</p>
+                            </div>
+                        </div>
+
+                        <div class="detail-card">
+                            <div class="detail-icon">
+                                <i class="fas fa-gauge-high"></i>
+                            </div>
+                            <div class="detail-content">
+                                <p class="detail-label">Pressure</p>
+                                <p id="pressure" class="detail-value">1013 hPa</p>
+                            </div>
+                        </div>
+
+                        <div class="detail-card">
+                            <div class="detail-icon">
+                                <i class="fas fa-eye"></i>
+                            </div>
+                            <div class="detail-content">
+                                <p class="detail-label">Visibility</p>
+                                <p id="visibility" class="detail-value">10.0 km</p>
+                            </div>
+                        </div>
+
+                        <div class="detail-card">
+                            <div class="detail-icon">
+                                <i class="fas fa-cloud"></i>
+                            </div>
+                            <div class="detail-content">
+                                <p class="detail-label">Cloudiness</p>
+                                <p id="clouds" class="detail-value">25%</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sun-times">
+                    <div class="sun-card">
+                        <div class="sun-icon sunrise">
+                            <i class="fas fa-sun"></i>
+                        </div>
+                        <div class="sun-info">
+                            <p class="sun-label">Sunrise</p>
+                            <p id="sunrise" class="sun-time">07:45 AM</p>
+                        </div>
+                    </div>
+                    <div class="sun-card">
+                        <div class="sun-icon sunset">
+                            <i class="fas fa-moon"></i>
+                        </div>
+                        <div class="sun-info">
+                            <p class="sun-label">Sunset</p>
+                            <p id="sunset" class="sun-time">04:30 PM</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="additional-info">
+                    <div class="info-badge">
+                        <i class="fas fa-compass"></i>
+                        <span>Wind Direction: <strong id="windDirection">NW</strong></span>
+                    </div>
+                    <div class="info-badge">
+                        <i class="fas fa-water"></i>
+                        <span>Dew Point: <strong id="dewPoint">10°C</strong></span>
+                    </div>
+                </div>
+            </div>
+
+            <div style="margin-top: 30px; padding: 20px; background: rgba(255, 255, 255, 0.15); backdrop-filter: blur(10px); border-radius: 15px; border: 1px solid rgba(255, 255, 255, 0.2);">
+                <h3 style="color: white; margin-bottom: 15px; display: flex; align-items: center; gap: 10px;">
+                    <i class="fas fa-info-circle"></i> Demo Mode - Sample Data
+                </h3>
+                <p style="color: rgba(255, 255, 255, 0.9); margin-bottom: 10px; line-height: 1.6;">
+                    This is a demo with sample weather data. To get real weather information:
+                </p>
+                <ol style="color: rgba(255, 255, 255, 0.9); margin-left: 20px; line-height: 1.8;">
+                    <li>Visit <a href="https://openweathermap.org/api" target="_blank" style="color: #ffd700; text-decoration: none; font-weight: bold;">OpenWeatherMap.org/api</a></li>
+                    <li>Sign up for a FREE account</li>
+                    <li>Get your API key from the dashboard</li>
+                    <li>Open <code style="background: rgba(0,0,0,0.3); padding: 2px 8px; border-radius: 4px;">script.js</code> and replace <code style="background: rgba(0,0,0,0.3); padding: 2px 8px; border-radius: 4px;">'YOUR_API_KEY_HERE'</code> with your key</li>
+                    <li>Use <code style="background: rgba(0,0,0,0.3); padding: 2px 8px; border-radius: 4px;">index.html</code> for the real app</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Update current time
+        function updateCurrentTime() {
+            const now = new Date();
+            const options = { 
+                hour: '2-digit', 
+                minute: '2-digit',
+                hour12: true 
+            };
+            document.getElementById('currentTime').textContent = now.toLocaleTimeString('en-US', options);
+        }
+
+        updateCurrentTime();
+        setInterval(updateCurrentTime, 60000);
+
+        // Demo functionality
+        document.getElementById('searchBtn').addEventListener('click', showDemoMessage);
+        document.getElementById('locationBtn').addEventListener('click', showDemoMessage);
+        document.getElementById('cityInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') showDemoMessage();
+        });
+
+        function showDemoMessage() {
+            const errorDiv = document.getElementById('error');
+            const errorMsg = document.getElementById('errorMessage');
+            errorMsg.textContent = 'This is demo mode. Please get your OpenWeatherMap API key to use live data.';
+            errorDiv.classList.add('show');
+            setTimeout(() => {
+                errorDiv.classList.remove('show');
+            }, 4000);
+        }
+    </script>
+</body>
+</html>
