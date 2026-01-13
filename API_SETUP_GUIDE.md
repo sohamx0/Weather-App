@@ -1,8 +1,8 @@
 # Weather App - Setup Guide
 
-## 🚨 Issue: Wrong API Key
+## 🚨 Important: API Key Required
 
-The API key you're using (`AIzaSyA5suy8f_yhQk2RxxYav_agKvO2DOxD0Ww`) is a **Google API key**, but this weather app needs an **OpenWeatherMap API key**.
+This weather app requires an **OpenWeatherMap API key**, not a Google API key.
 
 ## ✅ How to Fix
 
